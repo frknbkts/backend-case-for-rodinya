@@ -133,6 +133,16 @@ export class MediaController {
     return this.mediaService.remove(id);
   }
 
+  @Get(':id/permissions')
+  @UseGuards(MediaOwnershipGuard)
+  @ApiResponse({ status: 200, description: 'List of users with permission.'})
+  @ApiResponse({ status: 401, description: 'Unauthorized.'})
+  @ApiResponse({ status: 403, description: 'Forbidden resource.'})
+  @ApiResponse({ status: 404, description: 'Media not found.'})
+  async getPermissions(@Param('id') id: string) {
+    return this.mediaService.getPermissions(id);
+  }
+
   @Post(':id/permissions')
   @UseGuards(MediaOwnershipGuard)
   @HttpCode(HttpStatus.OK)

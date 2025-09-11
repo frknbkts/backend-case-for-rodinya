@@ -82,4 +82,17 @@ export class MediaService {
     
     return updatedMedia;
   }
+
+  async getPermissions(mediaId: string) {
+    const media = await this.mediaModel
+      .findById(mediaId)
+      .populate('allowedUserIds', 'email role')
+      .exec();
+
+    if (!media) {
+      throw new NotFoundException(`Media with ID ${mediaId} not found`);
+    }
+
+    return media.allowedUserIds;
+  }
 }
