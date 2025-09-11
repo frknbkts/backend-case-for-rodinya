@@ -26,7 +26,10 @@ import type { Response } from 'express';
 import { createReadStream } from 'fs';
 import { MediaOwnershipGuard } from './guards/media-ownership.guard';
 import { UpdatePermissionDto } from './dto/update-permission.dto';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiBearerAuth()
+@ApiTags('Media')
 @Controller('media')
 @UseGuards(AuthGuard('jwt'))
 export class MediaController {
@@ -54,6 +57,21 @@ export class MediaController {
       },
     }),
   )
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        file: {
+          type: 'string',
+          format: 'binary',
+        },
+      },
+    },
+  })
+  @ApiResponse({ status: 201, description: 'File uploaded successfully.'})
+  @ApiResponse({ status: 400, description: 'Invalid file type or size.'})
+  @ApiResponse({ status: 401, description: 'Unauthorized.'})
   async uploadFile(
     @UploadedFile(
       new ParseFilePipe({
@@ -71,6 +89,8 @@ export class MediaController {
   }
 
   @Get('my')
+  @ApiResponse({ status: 200, description: 'List of media owned by the user.'})
+  @ApiResponse({ status: 401, description: 'Unauthorized.'})
   async getMyMedia(@Request() req) {
     const ownerId = req.user.userId;
     return this.mediaService.findAllByOwner(ownerId);
@@ -83,7 +103,11 @@ export class MediaController {
   }
 
   @Get(':id/download')
-  @UseGuards(MediaAccessGuard) 
+  @UseGuards(MediaAccessGuard)
+  @ApiResponse({ status: 200, description: 'Media details.'})
+  @ApiResponse({ status: 401, description: 'Unauthorized.'})
+  @ApiResponse({ status: 403, description: 'Forbidden resource.'})
+  @ApiResponse({ status: 404, description: 'Media not found.'}) 
   async downloadMedia(@Param('id') id: string, @Res() res: Response) {
     const media = await this.mediaService.findOneById(id);
 
@@ -101,6 +125,10 @@ export class MediaController {
   @Delete(':id')
   @UseGuards(MediaOwnershipGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiResponse({ status: 204, description: 'Media deleted successfully.'})
+  @ApiResponse({ status: 401, description: 'Unauthorized.'})
+  @ApiResponse({ status: 403, description: 'Forbidden resource.'})
+  @ApiResponse({ status: 404, description: 'Media not found.'})
   async removeMedia(@Param('id') id: string) {
     return this.mediaService.remove(id);
   }
@@ -108,6 +136,10 @@ export class MediaController {
   @Post(':id/permissions')
   @UseGuards(MediaOwnershipGuard)
   @HttpCode(HttpStatus.OK)
+  @ApiResponse({ status: 200, description: 'Permissions updated successfully.'})
+  @ApiResponse({ status: 401, description: 'Unauthorized.'})
+  @ApiResponse({ status: 403, description: 'Forbidden resource.'})
+  @ApiResponse({ status: 404, description: 'Media or user not found.'})
   async updatePermissions(
     @Param('id') id: string,
     @Body() updatePermissionDto: UpdatePermissionDto,
