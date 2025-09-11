@@ -1,98 +1,80 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+NestJS Media Library API
+Bu proje, kimlik doğrulama, kaynak bazlı yetkilendirme ve medya yönetimi özelliklerine sahip profesyonel bir REST API sunucusudur. NestJS, MongoDB ve JWT kullanılarak geliştirilmiştir.
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Temel Özellikler
+JWT Kimlik Doğrulama: Access ve Refresh Token mekanizmalarını içeren güvenli bir giriş sistemi.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Medya Yönetimi: Kullanıcıların .jpeg formatında dosya yüklemesi, listelemesi, indirmesi ve silmesi.
 
-## Description
+Kaynak Bazlı Yetkilendirme: Bir medya dosyasına sadece sahibinin veya sahibinin izin verdiği kullanıcıların erişebildiği granüler bir yetki sistemi.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+İzin Yönetimi: Medya sahiplerinin, dosyalarını diğer kullanıcılarla güvenli bir şekilde paylaşabilmesi.
 
-## Project setup
+Otomatik API Dokümantasyonu: Swagger (OpenAPI) ile tüm endpoint'lerin otomatik olarak belgelenmesi ve test edilebilir bir arayüz sunulması.
 
-```bash
-$ npm install
-```
+Kullanılan Teknolojiler
+Backend: NestJS
 
-## Compile and run the project
+Veritabanı: MongoDB (ORM: Mongoose)
 
-```bash
-# development
-$ npm run start
+Kimlik Doğrulama: JWT (JSON Web Token)
 
-# watch mode
-$ npm run start:dev
+API Dokümantasyonu: Swagger (OpenAPI)
 
-# production mode
-$ npm run start:prod
-```
+Dil: TypeScript
 
-## Run tests
+Kurulum
+Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin.
 
-```bash
-# unit tests
-$ npm run test
+Projeyi klonlayın:
 
-# e2e tests
-$ npm run test:e2e
+Bash
 
-# test coverage
-$ npm run test:cov
-```
+git clone https://github.com/kullanici-adiniz/repo-adiniz.git
+cd repo-adiniz
+Bağımlılıkları yükleyin:
 
-## Deployment
+Bash
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+npm install
+Ortam değişkenlerini ayarlayın:
+Proje ana dizininde .env adında bir dosya oluşturun ve içeriğini aşağıdaki şablona göre doldurun.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Ini, TOML
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+# .env
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_URL>/<DATABASE_NAME>
+JWT_ACCESS_SECRET=your_access_secret_key
+JWT_REFRESH_SECRET=your_refresh_secret_key
+UPLOAD_DIR=./uploads
+MAX_FILE_SIZE=5242880
+PORT=3000
+Uygulamayı çalıştırın:
 
-## Resources
+Bash
 
-Check out a few resources that may come in handy when working with NestJS:
+npm run start:dev
+Uygulama http://localhost:3000 adresinde çalışmaya başlayacaktır.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+API Dokümantasyonu
+Uygulama çalıştırıldıktan sonra, tüm endpoint'leri görmek ve interaktif olarak test etmek için Swagger arayüzünü ziyaret edebilirsiniz:
 
-## Support
+http://localhost:3000/api
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+<details>
+<summary><b>API Endpoint Özeti</b></summary>
 
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Metod	Endpoint	Açıklama
+POST	/auth/register	Yeni kullanıcı kaydı.
+POST	/auth/login	Kullanıcı girişi ve token alımı.
+POST	/auth/refresh	Access token yenileme.
+GET	/users/me	Giriş yapmış kullanıcının bilgileri.
+POST	/media/upload	Medya dosyası yükleme.
+GET	/media/my	Kullanıcının kendi medyalarını listeleme.
+GET	/media/:id	Medya detayı görüntüleme.
+GET	/media/:id/download	Medya dosyası indirme.
+DELETE	/media/:id	Medya dosyası silme.
+GET	/media/:id/permissions	Medyanın paylaşım listesini görme.
+POST	/media/:id/permissions	Medya için izin ekleme/kaldırma.
+GET	/health	Sunucu sağlık durumu.
