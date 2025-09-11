@@ -2,7 +2,9 @@ import { Body, Controller, Post, HttpCode, HttpStatus } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterUserDto } from './dto/register-user.dto';
 import { LoginUserDto } from './dto/login-user.dto';
-import { ApiTags, ApiResponse } from '@nestjs/swagger';
+import { ApiTags, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import { UseGuards, Request } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -22,5 +24,17 @@ export class AuthController {
   @ApiResponse({ status: 401, description: 'Invalid credentials.'})
   login(@Body() loginUserDto: LoginUserDto) {
     return this.authService.login(loginUserDto);
+  }
+
+  @UseGuards(AuthGuard('jwt-refresh'))
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @ApiResponse({ status: 200, description: 'Successfully generated new access token.'})
+  @ApiResponse({ status: 401, description: 'Invalid refresh token.'})
+  refreshTokens(@Request() req) {
+    const userId = req.user.sub;
+    const email = req.user.email;
+    return this.authService.refreshToken(userId, email);
   }
 }

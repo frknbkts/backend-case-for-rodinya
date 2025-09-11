@@ -61,4 +61,13 @@ export class AuthService {
       refreshToken,
     };
   }
+  
+  async refreshToken(userId: string, email: string) {
+    const payload = { email: email, sub: userId };
+    const newAccessToken = this.jwtService.sign(payload);
+
+    return {
+      accessToken: newAccessToken,
+    };
+  }
 }
