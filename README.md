@@ -40,8 +40,6 @@ npm install
 Ortam değişkenlerini ayarlayın:
 Proje ana dizininde .env adında bir dosya oluşturun ve içeriğini aşağıdaki şablona göre doldurun.
 
-Ini, TOML
-
 # .env
 
 MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_URL>/<DATABASE_NAME>
